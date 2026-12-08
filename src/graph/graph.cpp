@@ -339,7 +339,7 @@ graph graph::makeCopyWithoutDuplicates(){
 				int u_root_id = dsu.root(u_id);
 				auto u_root_w = getVertexIn(g_working, vertices[u_root_id]);
 				
-				auto e = v_root_w->edges[edge.first];
+				auto e = v_root_w->edges[g_working.getfield(edge.first.field_name)];
 
 				if (std::find(e.begin(), e.end(), u_root_w->id) == e.end()){
 					//we do not have an edge yet
@@ -632,6 +632,7 @@ void findRemovableVerticesViaThirdRule(graph &g_working, graph &g_flipped, set<i
 				//test if 'a' adheres to rules
 				if(countSelfLoops(a) != 0) continue;
 				if(countInEdges(a) != 0) continue;
+				if(countOutEdges(a, g_flipped) != 1) continue; //a has only one out-edge (to b)
 
 				to_delete.insert(a->id);
 			}
